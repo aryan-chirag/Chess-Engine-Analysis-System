@@ -11,10 +11,19 @@ from chess_engine.engine.negamax import negamax
 from chess_engine.engine.alphabeta import alphabeta
 
 
+def alphabeta_without_quiescence(position, depth):
+    """Run Alpha-Beta with the same static horizon evaluation as Minimax."""
+    return alphabeta(
+        position,
+        depth,
+        use_quiescence=False,
+    )
+
+
 ALGORITHMS = {
     "Minimax": minimax,
     "Negamax": negamax,
-    "Alpha-Beta": alphabeta,
+    "Alpha-Beta": alphabeta_without_quiescence,
 }
 
 DEFAULT_DEPTHS = [1, 2]
@@ -134,7 +143,7 @@ def benchmark_search():
             print(f"\nDepth: {depth}")
             print("-" * 95)
 
-            scores = {}
+            results_by_algorithm = {}
 
             for name, algorithm in ALGORITHMS.items():
 
@@ -144,7 +153,7 @@ def benchmark_search():
                     depth,
                 )
 
-                scores[name] = result["score"]
+                results_by_algorithm[name] = result
 
                 print(
                     f"{name:12} | "
@@ -155,11 +164,21 @@ def benchmark_search():
                     f"NPS: {result['nps']:12.0f}"
                 )
 
-            if len(set(scores.values())) == 1:
-                print("\nScore agreement: PASS")
-            else:
-                print("\nWARNING: Search algorithms disagree!")
-                print(scores)
+            reference = results_by_algorithm["Minimax"]
+
+            score_agreement = all(
+                result["score"] == reference["score"]
+                for result in results_by_algorithm.values()
+            )
+
+            move_agreement = all(
+                result["best_move"] == reference["best_move"]
+                for result in results_by_algorithm.values()
+            )
+
+            print(f"\nScore agreement: {'PASS' if score_agreement else 'FAIL'}")
+            print(f"Best move agreement: {'PASS' if move_agreement else 'FAIL'}")
+
 
 
 if __name__ == "__main__":
