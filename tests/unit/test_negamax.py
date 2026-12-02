@@ -26,7 +26,14 @@ def test_negamax_returns_search_information():
     assert isinstance(result.score, int)
 
 
-@pytest.mark.parametrize("depth", [1, 2, 3])
+@pytest.mark.parametrize(
+    "depth",
+    [
+        1,
+        2,
+        pytest.param(3, marks=pytest.mark.slow),
+    ],
+)
 def test_negamax_matches_minimax_score(depth):
     position = Position.starting_position()
 
@@ -36,6 +43,7 @@ def test_negamax_matches_minimax_score(depth):
     assert negamax_result.score == minimax_result.score
 
 
+@pytest.mark.slow
 def test_negamax_preserves_position():
     position = Position.starting_position()
 

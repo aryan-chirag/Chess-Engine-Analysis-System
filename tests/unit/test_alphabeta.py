@@ -27,7 +27,14 @@ def test_alphabeta_returns_search_information():
     assert isinstance(result.score, int)
 
 
-@pytest.mark.parametrize("depth", [1, 2, 3])
+@pytest.mark.parametrize(
+    "depth",
+    [
+        1,
+        2,
+        pytest.param(3, marks=pytest.mark.slow),
+    ],
+)
 def test_alphabeta_matches_negamax_score(depth):
     position = Position.starting_position()
 
@@ -41,7 +48,14 @@ def test_alphabeta_matches_negamax_score(depth):
     assert alphabeta_result.score == negamax_result.score
 
 
-@pytest.mark.parametrize("depth", [1, 2, 3])
+@pytest.mark.parametrize(
+    "depth",
+    [
+        1,
+        2,
+        pytest.param(3, marks=pytest.mark.slow),
+    ],
+)
 def test_alphabeta_matches_minimax_score(depth):
     position = Position.starting_position()
 
@@ -55,6 +69,7 @@ def test_alphabeta_matches_minimax_score(depth):
     assert alphabeta_result.score == minimax_result.score
 
 
+@pytest.mark.slow
 def test_alphabeta_searches_no_more_nodes_than_negamax():
     position = Position.starting_position()
 

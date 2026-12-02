@@ -21,10 +21,15 @@ dev = [
 [tool.setuptools.packages.find]
 where = ["src"]
 
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-ra"
+markers = [
+    "slow: computationally expensive tests, including deep perft validation",
+]
+
 
 [tool.ruff]
 line-length = 100
